@@ -33,13 +33,28 @@ function showPhoto() {
   photoIndex++;
 }
 
-// Tap the photo to flip to the next one
-polaroid.addEventListener("click", () => {
+function nextPhoto() {
   photo.style.opacity = 0;
   setTimeout(() => {
     showPhoto();
     photo.style.opacity = 1;
   }, 250);
+}
+
+// Photos change on their own while the flower is open
+let slideshow = null;
+function startSlideshow() {
+  stopSlideshow();
+  if (CONFIG.photos.length > 1) slideshow = setInterval(nextPhoto, 3500);
+}
+function stopSlideshow() {
+  clearInterval(slideshow);
+}
+
+// Tap the photo to skip ahead
+polaroid.addEventListener("click", () => {
+  nextPhoto();
+  startSlideshow();
 });
 
 flower.addEventListener("click", () => {
@@ -58,11 +73,13 @@ flower.addEventListener("click", () => {
     message.classList.add("show");
 
     showPhoto();
+    startSlideshow();
     index++;
     if (typeof confetti === "function") confetti({ particleCount: 100, spread: 100, origin: { y: 0.6 } });
   } else {
     message.classList.remove("show");
     polaroid.classList.remove("show");
+    stopSlideshow();
   }
 });
 
