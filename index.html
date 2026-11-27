@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>For You 🌸</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  </head>
+  <body>
+    <audio id="bg-music" loop></audio>
+
+    <div class="container">
+      <figure class="polaroid" id="polaroid">
+        <img id="photo" alt="" />
+        <figcaption id="caption"></figcaption>
+      </figure>
+
+      <div class="flower" id="flower">
+        <div class="petal" style="--i: 0"></div>
+        <div class="petal" style="--i: 1"></div>
+        <div class="petal" style="--i: 2"></div>
+        <div class="petal" style="--i: 3"></div>
+        <div class="petal" style="--i: 4"></div>
+        <div class="petal" style="--i: 5"></div>
+        <div class="petal" style="--i: 6"></div>
+        <div class="petal" style="--i: 7"></div>
+        <div class="center"></div>
+      </div>
+      <div class="message" id="message"></div>
+    </div>
+
+    <button id="music-toggle" aria-label="Toggle music">🎵</button>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

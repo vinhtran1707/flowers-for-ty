@@ -1,0 +1,156 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px 0;
+  background: linear-gradient(to top left, #fce4ec, #e1bee7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+.container {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px;
+}
+
+.polaroid {
+  --tilt: 0deg;
+  margin: 0;
+  background: #fff;
+  padding: 10px 10px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  max-width: min(260px, 70vw);
+  opacity: 0;
+  transform: translateY(-20px) rotate(var(--tilt)) scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  pointer-events: none;
+  height: 0;
+  overflow: hidden;
+}
+
+.polaroid.show {
+  margin-bottom: 90px;
+  opacity: 1;
+  height: auto;
+  transform: translateY(0) rotate(var(--tilt)) scale(1);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  max-height: 32vh;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.polaroid figcaption {
+  margin-top: 8px;
+  font-size: 1rem;
+  color: #6a1b9a;
+}
+
+.polaroid figcaption:empty {
+  display: none;
+}
+
+.flower {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  cursor: pointer;
+  margin: 0 auto;
+  transition: transform 1s ease;
+}
+
+.petal {
+  --i: 0;
+  position: absolute;
+  width: 60px;
+  height: 90px;
+  background: radial-gradient(circle, #9c27b0, #6a1b9a);
+  border-radius: 50% 50% 0 0;
+  top: 30px;
+  left: 30px;
+  transform: rotate(calc(var(--i) * 45deg)) translateY(-20px) scale(0.8);
+  transform-origin: bottom center;
+  transition: transform 1s ease;
+}
+
+.center {
+  display: none;
+}
+
+.message {
+  margin-top: 25px;
+  font-size: 1.8rem;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.flower.bloom {
+  transform: rotate(360deg);
+}
+
+.flower.bloom .petal {
+  transform: rotate(calc(var(--i) * 45deg)) translateY(-80px) scale(1);
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+@media (max-width: 600px) {
+  #music-toggle {
+    font-size: 1.8rem;
+    top: 15px;
+    right: 15px;
+  }
+}
+
+.message {
+  transition: opacity 0.6s ease, transform 0.6s ease, margin-top 1s ease;
+}
+
+.flower.bloom ~ .message {
+  margin-top: 150px;
+}
+
+.message.long {
+  max-width: min(420px, 88vw);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #4a148c;
+  text-shadow: none;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 16px 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(106, 27, 154, 0.2);
+}
+
+.flower.bloom ~ .message.long {
+  margin-top: 170px;
+}
