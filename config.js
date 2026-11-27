@@ -16,9 +16,15 @@ const CONFIG = {
   music: "music/wherever-you-are.mp3",
 
   // Put your pictures in the "photos" folder and list them here.
-  // Each one shows with the message at the same position in the list.
+  // A new photo shows on each bloom. Tap the photo to see the next one.
   // caption is optional, use "" for none.
   photos: [
     { src: "photos/photo1.jpg", caption: "" },
+    { src: "photos/photo2.jpg", caption: "" },
+    { src: "photos/photo3.jpg", caption: "" },
+    { src: "photos/photo4.jpg", caption: "" },
+    { src: "photos/photo5.jpg", caption: "" },
+    { src: "photos/photo6.jpg", caption: "" },
+    { src: "photos/photo7.jpg", caption: "" },
   ],
 };

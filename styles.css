@@ -36,6 +36,8 @@ body {
 }
 
 .polaroid.show {
+  pointer-events: auto;
+  cursor: pointer;
   margin-bottom: 90px;
   opacity: 1;
   height: auto;
@@ -44,9 +46,11 @@ body {
 
 .polaroid img {
   display: block;
-  width: 100%;
-  max-height: 32vh;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  max-height: 30vh;
+  margin: 0 auto;
+  transition: opacity 0.25s ease;
   border-radius: 2px;
 }
 
@@ -153,4 +157,14 @@ body {
 
 .flower.bloom ~ .message.long {
   margin-top: 170px;
+}
+
+.polaroid .counter {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #9c6fb0;
+}
+
+.polaroid .counter:empty {
+  display: none;
 }
