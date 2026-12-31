@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4b994">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<title>Một lá thư</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="music" loop preload="auto"></audio>
+
+<main id="cover" hidden>
+  <button id="envelope" type="button">
+    <span class="front">
+      <span class="stamp"><img id="stamp" alt=""></span>
+      <span class="address">Gửi <span id="to"></span></span>
+    </span>
+    <span class="back" aria-hidden="true">
+      <span class="sheet"></span>
+      <span class="pocket"></span>
+      <span class="flap"></span>
+    </span>
+  </button>
+  <p id="hint"></p>
+</main>
+
+<p id="lost" hidden>Link này bị thiếu một đoạn nên thư chưa mở được. Nhờ người gửi gửi lại nguyên link nha.</p>
+
+<article id="letter" tabindex="-1" hidden></article>
+<section id="ending" hidden>
+  <img id="scene" alt="">
+  <canvas id="signature" role="img"></canvas>
+</section>
+<button id="toggle" type="button" hidden aria-pressed="true" aria-label="Nhạc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 14V4l8-2v10"/><circle cx="4" cy="14" r="2"/><circle cx="12" cy="12" r="2"/><path class="off" d="M2 2l14 14"/></svg></button>
+
+<script src="script.js"></script>
+</body>
+</html>
