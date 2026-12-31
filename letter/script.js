@@ -109,10 +109,13 @@ envelope.addEventListener("click", async () => {
 
 // ----- signature, written in light when she reaches the end -----
 const STROKES = [
-  "M128 62C122 110 112 160 100 196C94 214 70 210 78 196C88 180 130 206 168 200C232 188 256 130 226 86C204 54 140 40 92 62C70 72 62 92 78 98",
-  "M250 168C262 150 270 140 276 138C272 156 262 184 270 194C278 202 292 184 302 160C306 150 310 142 312 138C310 158 304 180 300 198C308 170 326 140 342 140C356 142 344 176 344 190C346 204 362 194 374 170C392 130 416 70 412 48C406 34 390 70 384 110C380 140 376 174 372 198C382 166 402 138 418 142C432 148 416 178 420 192C426 206 452 190 480 164C500 146 540 130 566 138",
-  "M283 100C290 96 294 103 287 107C282 109 279 103 284 101C288 99 290 102 287 104",
-  "M548 226C430 214 230 222 84 250C200 238 330 236 420 246",
+  "M88 96C92 70 122 58 132 84C144 118 148 164 158 200C174 150 200 86 236 58C252 46 268 54 260 68",
+  "M226 168C238 150 246 140 252 138C248 156 238 184 246 194C254 202 268 184 278 160C282 150 286 142 288 138C286 158 280 180 276 198C284 170 302 140 318 140C332 142 320 176 320 190C322 204 338 194 350 170C368 130 392 70 388 48C382 34 366 70 360 110C356 140 352 174 348 198C358 166 378 138 394 142C408 148 392 178 396 192C402 206 424 190 446 166",
+  "M259 104C266 100 270 107 263 111C258 113 255 107 260 105C264 103 266 106 263 108",
+  "M516 92C512 68 548 62 590 68C640 76 690 72 736 50",
+  "M632 72C626 112 616 158 600 190C590 208 564 206 568 188",
+  "M650 172C660 156 667 142 671 132C676 146 690 146 698 140C692 160 684 186 692 194C700 201 714 184 724 168C734 148 756 134 772 144C750 134 724 160 726 182C730 204 758 192 774 146C770 164 764 188 772 195C780 201 794 182 804 160C808 150 812 142 814 138C812 158 806 180 802 198C810 170 828 140 844 140C858 142 846 176 846 190C848 206 874 190 896 166C916 146 948 134 976 144",
+  "M930 232C740 214 400 224 90 256C300 240 520 238 690 252",
 ];
 const PAUSE = 45; // pen-up gap, in path units
 function samplePen() {
@@ -127,7 +130,7 @@ function samplePen() {
       const { x, y } = path.getPointAtLength(l);
       const down = prev ? Math.max(0, y - prev.y) : 0;
       const taper = Math.min(1, l / 14 + 0.3, (len - l) / 40 + 0.25);
-      w += ((2.4 + 5 * down) * taper - w) * 0.12;
+      w += ((3.4 + 6 * down) * taper - w) * 0.12;
       pts.push({ x, y, w, t: t + l, start: !prev });
       prev = { x, y };
     }
@@ -142,10 +145,10 @@ function drawSignature(upto) {
   const dpr = Math.min(devicePixelRatio || 1, 2.5);
   const W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr);
   if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-  const k = W / 620;
+  const k = W / 1000;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, W, H);
-  ctx.setTransform(k, 0, 0, k, 0, 0);
+  ctx.setTransform(k, 0, 0, k, 0, -8 * k);
   ctx.lineCap = "round";
   let tip = null;
   const pass = (grow, color) => {
@@ -159,8 +162,8 @@ function drawSignature(upto) {
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     }
   };
-  pass(11, "rgba(255,176,72,.035)");
-  pass(5, "rgba(255,190,96,.09)");
+  pass(15, "rgba(255,176,72,.035)");
+  pass(7, "rgba(255,190,96,.09)");
   pass(0, "#ffe9bd");
   if (tip && upto < pen.total) {
     const g = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 24);
@@ -175,7 +178,7 @@ function sign() {
   cancelAnimationFrame(frame);
   signed = false;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) { signed = true; return drawSignature(pen.total); }
-  const began = performance.now(), time = 4200;
+  const began = performance.now(), time = 5200;
   const step = (now) => {
     const x = Math.max(0, Math.min(1, (now - began) / time));
     drawSignature(pen.total * (x - Math.sin(2 * Math.PI * x) * 0.06));
